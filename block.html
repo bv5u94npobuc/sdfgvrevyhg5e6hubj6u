@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Block Checker</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+body{
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+.container{
+width:100%;
+max-width:500px;
+background:#181818;
+border-radius:24px;
+padding:25px;
+box-shadow:0 0 30px rgba(255,255,255,0.08);
+}
+.logo{
+font-size:38px;
+font-weight:bold;
+text-align:center;
+margin-bottom:20px;
+background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.notice{
+background:#262626;
+padding:12px;
+border-radius:12px;
+font-size:13px;
+margin-bottom:18px;
+color:#bdbdbd;
+line-height:1.5;
+}
+.input-box{
+margin-bottom:15px;
+}
+.input-box input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+background:#262626;
+color:white;
+font-size:16px;
+outline:none;
+}
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+background:linear-gradient(45deg,#ff006a,#ff7a00);
+color:white;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+button:hover{
+transform:scale(1.02);
+opacity:0.9;
+}
+.loading{
+display:none;
+text-align:center;
+margin-top:25px;
+}
+.bar{
+width:100%;
+height:12px;
+background:#262626;
+border-radius:999px;
+overflow:hidden;
+margin-top:15px;
+}
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff006a,#ff7a00);
+transition:0.2s;
+}
+.results{
+display:none;
+margin-top:25px;
+}
+.result-title{
+font-size:20px;
+font-weight:bold;
+margin-bottom:15px;
+}
+.user{
+display:flex;
+align-items:center;
+gap:12px;
+background:#242424;
+padding:12px;
+border-radius:14px;
+margin-bottom:10px;
+animation:fade 0.4s ease;
+}
+.user img{
+width:52px;
+height:52px;
+border-radius:50%;
+object-fit:cover;
+}
+.user-info{
+flex:1;
+}
+.user-info h3{
+font-size:16px;
+margin-bottom:4px;
+}
+.user-info p{
+font-size:13px;
+color:#a8a8a8;
+}
+.badge{
+background:#ff003c;
+padding:6px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:bold;
+}
+.footer{
+text-align:center;
+margin-top:18px;
+font-size:12px;
+color:#777;
+}
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="lang">Instagram Security</div>
+
+<div class="logo">
+<img src="https://static.cdninstagram.com/rsrc.php/yY/r/X32GsrNzif6.webp">
+</div>
+
+<h1 style="text-align:center;font-size:34px;line-height:1.3;margin-bottom:15px;">
+あなたを<br>ブロックしている人は！
+</h1>
+
+<p style="text-align:center;color:#9fb3c1;margin-bottom:30px;">
+Instagramアカウントを解析しています...
+</p>
+
+<div style="width:100%;height:14px;background:#243847;border-radius:999px;overflow:hidden;">
+<div id="progress" style="height:100%;width:0%;background:#3797ff;border-radius:999px;transition:0.2s;"></div>
+</div>
+
+<div id="status" style="text-align:center;margin-top:16px;color:#cfd9df;">
+データベース接続中...
+</div>
+
+<div id="results" style="margin-top:35px;display:none;"></div>
+
+</div>
+
+<script>
+const fakeUsers = [
+{
+name:"rika_115115",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/771652150_17938826319325052_7620353412817945725_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=GDZ6-i18Z3N6RLs-AH0E8-kN78BpbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0Nc_peSATscQ7kNvwGp7w_y&_nc_oc=AdpzRB6qRLrSZcu2M7agcZP6hlXaaAvspqfr_SquwHqn57vszGnFJBZNi3hP6QA5oqs&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=bd6jCzQktfQwmha-yi0eEQ&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQWsgkv-w6__fwpeWFyfG7mfw0b8c4XpJncXecJN6Efm0Q&oe=6B11D793"
+},
+{
+name:"7240.nnao",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/673140171_17927154231270759_3721318528414629427_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=GMtNHyhn3cnbprA-ADO_OzZ8x6QzbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40NTUuQzMifQ%3D%3D&_nc_ohc=_UjtY-fNufgQ7kNvwHI8nZj&_nc_oc=AdrZXpw8jiEooHaPLLNuUpZaaSvLCycfsT7Xl8qTA8tA3smzTLDK6Bq8gtmQDJew2DQ&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=bd6jCzQktfQwmha-yi0eEQ&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXHxMiZR2BHm9FRI32AzQ0On-uMT_npH7MaWeTB5N8MUA&oe=6B11D537"
+},
+{
+name:"tak.e123123",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/869631023_17971811037187903_4215216099628491134_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GC_E1TM-j9dURNk-AH4h3Z21dH86bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40NDcuQzMifQ%3D%3D&_nc_ohc=0zd4S0Np3RIQ7kNvwEWF4jZ&_nc_oc=AdrFQi0KohoaQHqChWkEsf9KW9rjWF5PZpo2JiUyeAEQtCoJ3UxpBBnqsWkP4e6zHrc&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=5Qt6Ul12BfK4ZUq-h9efng&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVkqdsoaQZwxLZsRPNCedAajd5eV1UQOchG_8hHJSTklg&oe=6B11F5B9"
+},
+{
+name:"huitian.l",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/598525917_17874629145454041_4944759742046890112_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GN3HrCPZ5bRo4YA-AIBoW3TJUJ9EbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Y-NKp3Vd-l0Q7kNvwEjWGvI&_nc_oc=Adqis-xH6GiWUluqsCQZGGolOJYpK33e4D-ImCKFNhQLaqEluOKryYkBrR2_cp75EuQ&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=RCMXoEnxNSq9uD1Hmzp0Aw&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUu-biUP42l2ET6X2N0GRCBn85nhJWocU4CLMv4yO6rGQ&oe=6B11F7D4"
+},
+{
+name:"huh.afnahhの",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/791096352_17944511199277189_6151770195224293538_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=GCAsJy_FcLMXcMA-AKLwLSpmel9VbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=NDUenJmy_zsQ7kNvwE0o2Ie&_nc_oc=Adp1wVGHPNx11ARrDCmKKKzbYFkpPWc1sTTe0rUgw6mkOozXG32xbTFsibvTyxxd1Jw&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=RCMXoEnxNSq9uD1Hmzp0Aw&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVZPKucqPygThSuCXjpM8BnhGZplrWlqt_xmGWE2bk2iw&oe=6B1202FE"
+},
+{
+name:"shino__0900",
+text:"あなたをブロックしています",
+img:"https://scontent-itm1-1.cdninstagram.com/v/t51.82787-19/744858583_17906598267445333_5153745352840436194_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=GNejZSxV4N3M9J0-AOLZ37oXyIVHbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=1bQUbdyg1YAQ7kNvwFl-JyJ&_nc_oc=AdruaJrLxkfIbTCnY8rVd2kDYb0Ukc9Dhz_1-i-hX5nkN5REw-XOpEKQvOt-LiTL2Z0&_nc_zt=24&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=2IToZRKC-svguf1qxyxkvA&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUhBskRG9DKqx5rFJVojH_UBA8rRvgAKRc7o62y2clLMQ&oe=6B11D4B4"
+},
+];
+
+const progress = document.getElementById('progress');
+const statusText = document.getElementById('status');
+const results = document.getElementById('results');
+
+let value = 0;
+
+const interval = setInterval(() => {
+value += Math.random() * 20;
+progress.style.width = value + '%';
+
+if(value >= 100){
+clearInterval(interval);
+progress.style.width = '100%';
+statusText.innerText = '解析完了';
+showResults();
+}
+},400);
+
+function showResults(){
+results.style.display = 'block';
+
+const shuffled = [...fakeUsers].sort(() => Math.random() - 0.5);
+const selected = shuffled.slice(0, Math.random() > 0.5 ? 1 : 2);
+
+selected.forEach((user,index)=>{
+setTimeout(()=>{
+const div = document.createElement('div');
+
+div.style.background = '#182c3a';
+div.style.padding = '14px';
+div.style.borderRadius = '18px';
+div.style.display = 'flex';
+div.style.alignItems = 'center';
+div.style.gap = '12px';
+div.style.marginBottom = '12px';
+
+div.innerHTML = `
+<img src="${user.img}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;">
+<div style="flex:1;">
+<div style="font-size:17px;font-weight:bold;">${user.name}</div>
+<div style="font-size:13px;color:#a7b7c2;margin-top:4px;">あなたをブロックしています</div>
+</div>
+<div style="background:#ff2f5e;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold;">BLOCK</div>
+`;
+
+results.appendChild(div);
+}, index * 600);
+});
+}
+</script>
+
+</body>
+</html>
